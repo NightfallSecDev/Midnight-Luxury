@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Luxury | Shop Collection</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { overflow: auto; }
+        .page-header { padding: 3rem 4rem; border-bottom: var(--glass-border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: rgba(5,5,5,0.8); backdrop-filter: var(--glass-blur); z-index: 100; }
+        .page-header h1 { font-family: var(--font-heading); font-size: 2rem; font-weight: 400; }
+        .page-header h1 span { color: var(--accent-color); font-style: italic; text-shadow: 0 0 15px var(--accent-glow); }
+        .page-header nav a { margin-left: 2.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        
+        .page-content { padding: 8rem 4rem; max-width: 1600px; margin: 0 auto; min-height: 80vh; animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        
+        .shop-header { margin-bottom: 2rem; }
+        .page-title { font-family: var(--font-heading); font-size: 4rem; color: var(--text-color); font-weight: 400; line-height: 1; }
+        .page-title span { color: var(--accent-color); font-style: italic; text-shadow: 0 0 20px var(--accent-glow); }
+        .shop-desc { font-size: 1.1rem; color: rgba(255,255,255,0.6); max-width: 600px; line-height: 1.8; margin-top: 1.5rem; font-weight: 300; }
+        
+        .shop-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rem; background: rgba(255,255,255,0.02); padding: 1.5rem 2rem; border-radius: 16px; border: var(--glass-border); gap: 2rem; flex-wrap: wrap; }
+        
+        .filters { display: flex; gap: 2.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255, 255, 255, 0.5); font-weight: 500; }
+        .filters span { cursor: pointer; transition: all 0.3s ease; position: relative; padding-bottom: 0.5rem; }
+        .filters span.active, .filters span:hover { color: var(--accent-color); text-shadow: 0 0 10px var(--accent-glow); }
+        .filters span.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent-color); box-shadow: 0 0 10px var(--accent-glow); }
+        
+        .search-sort-wrapper { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .search-bar { position: relative; }
+        .search-bar input { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem 1rem 0.8rem 2.8rem; border-radius: 100px; color: white; font-family: var(--font-body); outline: none; width: 280px; transition: all 0.3s ease; }
+        .search-bar span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); opacity: 0.5; font-size: 1.2rem; }
+        .sort-select { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem 1.5rem; border-radius: 100px; color: white; font-family: var(--font-body); outline: none; cursor: pointer; appearance: none; }
+        
+        /* Grid Layout for Products */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 4rem; margin-top: 4rem; }
+        
+        @media (max-width: 1024px) {
+            .page-header { flex-direction: column; gap: 2rem; padding: 2rem; }
+            .page-header nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+            .page-header nav a { margin: 0; }
+            .page-content { padding: 4rem 2rem; }
+            .shop-controls { flex-direction: column; align-items: flex-start; }
+            .page-title { font-size: 3.5rem; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <header class="page-header">
+        <h1><a href="../index.html">Midnight <span>Luxury</span></a></h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="shop.html" style="color: var(--accent-color); text-shadow: 0 0 10px var(--accent-glow);">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    
+    <main class="page-content">
+        <div class="shop-header">
+            <h2 class="page-title">The <span>Collection</span></h2>
+            <p class="shop-desc">Discover our curated selection of high-end eveningwear. Each piece is meticulously crafted using sustainable materials and classical tailoring techniques, designed to make a profound statement.</p>
+        </div>
+        
+        <div class="shop-controls">
+            <!-- Category Filters -->
+            <div class="filters" id="category-filters">
+                <span class="active" data-filter="all">All</span>
+                <span data-filter="dresses">Dresses</span>
+                <span data-filter="tailoring">Tailoring</span>
+                <span data-filter="accessories">Accessories</span>
+            </div>
+            
+            <div class="search-sort-wrapper">
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search collection...">
+                    <span>⌕</span>
+                </div>
+                
+                <!-- Sort Dropdown -->
+                <select id="sort-select" class="sort-select">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="az">Alphabetically, A-Z</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="product-grid" id="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card" data-category="dresses" data-price="1250" data-name="aura silk gown" style="animation-delay: 0.1s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_1.png" alt="Aura Silk Gown" class="product-img">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Aura Silk Gown</h3></a>
+                    <p>$1,250</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card" data-category="tailoring" data-price="1890" data-name="onyx tailored suit" style="animation-delay: 0.2s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_2.png" alt="Onyx Tailored Suit" class="product-img">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Onyx Tailored Suit</h3></a>
+                    <p>$1,890</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card" data-category="dresses" data-price="850" data-name="nocturne slip dress" style="animation-delay: 0.3s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_3.png" alt="Nocturne Slip Dress" class="product-img">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Nocturne Slip Dress</h3></a>
+                    <p>$850</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card" data-category="dresses" data-price="1100" data-name="eclipse velvet gown" style="animation-delay: 0.4s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_1.png" alt="Eclipse Velvet Gown" class="product-img" style="filter: grayscale(0.5);">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Eclipse Velvet Gown</h3></a>
+                    <p>$1,100</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="product-card" data-category="accessories" data-price="450" data-name="graphite camisole" style="animation-delay: 0.5s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_3.png" alt="Graphite Silk Camisole" class="product-img" style="filter: sepia(0.3);">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Graphite Camisole</h3></a>
+                    <p>$450</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="product-card" data-category="tailoring" data-price="1350" data-name="sterling blazer" style="animation-delay: 0.6s; opacity: 0; transform: translateY(20px);">
+                <a href="product.html" class="image-wrapper">
+                    <img src="../images/apparel_2.png" alt="Sterling Cropped Blazer" class="product-img" style="filter: contrast(1.2);">
+                </a>
+                <div class="product-rating" style="color: var(--accent-color); font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-top: -1rem;">
+                    ★★★★★ <span style="color: rgba(255,255,255,0.5); font-size: 0.8rem; font-family: var(--font-body);">(4.9/5 from 128 Reviews)</span>
+                </div>
+                <div class="product-info">
+                    <a href="product.html"><h3>Sterling Blazer</h3></a>
+                    <p>$1,350</p>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0;" onclick="window.location.href='checkout.html'">Add to Cart</button>
+                    <button class="btn-outline" style="flex: 1; padding: 0.8rem; font-size: 0.75rem; margin-top: 0; min-width: 0; background: rgba(209, 191, 174, 0.1);" onclick="window.location.href='checkout.html'">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="site-footer">
+        <p>&copy; 2026 Midnight Luxury. All rights reserved.</p>
+    </footer>
+    
+    <script src="../js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Trigger initial animation for cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.animation = 'fadeInUp 0.8s forwards';
+            });
+
+            // Filter & Search Logic
+            const searchInput = document.getElementById('search-input');
+            const sortSelect = document.getElementById('sort-select');
+            const filterBtns = document.querySelectorAll('#category-filters span');
+            const productGrid = document.getElementById('product-grid');
+            const products = Array.from(document.querySelectorAll('.product-card'));
+            
+            let currentFilter = 'all';
+            let currentSearch = '';
+            let currentSort = 'featured';
+
+            searchInput.addEventListener('focus', () => { searchInput.style.borderColor = 'var(--accent-color)'; });
+            searchInput.addEventListener('blur', () => { searchInput.style.borderColor = 'rgba(255,255,255,0.1)'; });
+
+            function updateView() {
+                // Filter and Search
+                products.forEach(p => {
+                    const name = p.getAttribute('data-name');
+                    const category = p.getAttribute('data-category');
+                    
+                    const matchesSearch = name.includes(currentSearch);
+                    const matchesFilter = currentFilter === 'all' || category === currentFilter;
+                    
+                    if (matchesSearch && matchesFilter) {
+                        p.style.display = 'flex';
+                    } else {
+                        p.style.display = 'none';
+                    }
+                });
+                
+                // Sort visible items
+                let visibleProducts = products.filter(p => p.style.display !== 'none');
+                
+                visibleProducts.sort((a, b) => {
+                    if (currentSort === 'price-asc') {
+                        return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                    } else if (currentSort === 'price-desc') {
+                        return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+                    } else if (currentSort === 'az') {
+                        return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+                    }
+                    return 0; // featured (original DOM order)
+                });
+                
+                // Append back to grid in sorted order
+                visibleProducts.forEach(p => productGrid.appendChild(p));
+            }
+
+            // Search Listener
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                updateView();
+            });
+
+            // Filter Listener
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.getAttribute('data-filter');
+                    updateView();
+                });
+            });
+
+            // Sort Listener
+            sortSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                updateView();
+            });
+        });
+    </script>
+</body>
+</html>

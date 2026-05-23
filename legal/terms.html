@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Luxury | Terms of Service</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { overflow: auto; }
+        .page-header { padding: 3rem 4rem; border-bottom: var(--glass-border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: rgba(5,5,5,0.8); backdrop-filter: var(--glass-blur); z-index: 100; }
+        .page-header h1 { font-family: var(--font-heading); font-size: 2rem; font-weight: 400; }
+        .page-header h1 span { color: var(--accent-color); font-style: italic; text-shadow: 0 0 15px var(--accent-glow); }
+        .page-header nav a { margin-left: 2.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        
+        .legal-container { padding: 8rem 4rem; max-width: 1000px; margin: 0 auto; min-height: 80vh; animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .page-title { font-family: var(--font-heading); font-size: 4rem; color: var(--text-color); font-weight: 400; line-height: 1.1; margin-bottom: 4rem; text-align: center; }
+        .page-title span { color: var(--accent-color); font-style: italic; text-shadow: 0 0 20px var(--accent-glow); }
+        
+        .legal-content { background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); border-radius: 24px; padding: 4rem; box-shadow: var(--glass-shadow); color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.8; font-weight: 300; }
+        .legal-content h3 { font-family: var(--font-heading); font-size: 1.8rem; color: var(--accent-color); margin-top: 3rem; margin-bottom: 1.5rem; font-weight: 400; }
+        .legal-content h3:first-child { margin-top: 0; }
+        .legal-content p { margin-bottom: 1.5rem; }
+        
+        @media (max-width: 1024px) {
+            .page-header { flex-direction: column; gap: 2rem; padding: 2rem; }
+            .page-header nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+            .legal-container { padding: 4rem 2rem; }
+            .page-title { font-size: 3rem; }
+            .legal-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <header class="page-header">
+        <h1><a href="../index.html">Midnight <span>Luxury</span></a></h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html" style="color: var(--accent-color);">Terms</a>
+            <a href="refund.html">Refunds</a>
+        </nav>
+    </header>
+    
+    <main class="legal-container">
+        <h1 class="page-title">Terms of <span>Service</span></h1>
+        
+        <div class="legal-content">
+            <h3>1. Acceptance of Terms</h3>
+            <p>By accessing the Midnight Luxury digital boutique, creating a client profile, or purchasing our garments, you agree to be bound by these Terms of Service. Our offerings are exclusively available to individuals who appreciate fine craftsmanship and accept our bespoke terms.</p>
+            
+            <h3>2. Exclusivity & Availability</h3>
+            <p>All pieces are crafted in limited quantities to preserve their exclusivity. Midnight Luxury reserves the right to limit the sales of our products to any person, geographic region, or jurisdiction. We may exercise this right on a case-by-case basis to prevent mass resale and maintain brand integrity.</p>
+            
+            <h3>3. Pricing & Modifications</h3>
+            <p>Prices for our luxury garments are subject to change without notice due to the fluctuating costs of premium materials such as pure mulberry silk and brushed gold. We reserve the right at any time to modify or discontinue an item without liability.</p>
+            
+            <h3>4. Intellectual Property</h3>
+            <p>The Midnight Luxury brand, aesthetic, garment designs, and website content (including images, text, and code) are the exclusive intellectual property of Midnight Luxury. Unauthorized reproduction or imitation will be pursued vigorously.</p>
+            
+            <p style="margin-top: 3rem; font-style: italic; color: rgba(255,255,255,0.4); font-size: 0.9rem;">Last Updated: May 20, 2026</p>
+        </div>
+    </main>
+    
+    <footer class="site-footer" style="padding: 4rem; text-align: center; border-top: var(--glass-border); font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); letter-spacing: 2px; text-transform: uppercase;">
+        <p>&copy; 2026 Midnight Luxury. All rights reserved.</p>
+    </footer>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>
